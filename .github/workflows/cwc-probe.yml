@@ -1,0 +1,32 @@
+name: CWC probe (temporary)
+
+# One-off diagnostic: asks the relay's /api/probe what CWC's feeds hold for a station.
+# Delete this file together with api/probe.mjs in the relay once the Sivasagar gap is understood.
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "Query for the relay probe, e.g. mode=endpoints or mode=station&station=018-ubddib"
+        required: true
+        default: "mode=endpoints"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the relay probe
+        env:
+          RELAY_KEY: ${{ secrets.RELAY_KEY }}
+          QUERY: ${{ inputs.query }}
+        run: |
+          set -euo pipefail
+          curl -sS --max-time 120 \
+            -H "x-relay-key: $RELAY_KEY" \
+            "https://cwc-mumbai-relay.vercel.app/api/probe?${QUERY}" \
+            -o out.json -w "HTTP %{http_code}\n"
+          # Only public CWC data is printed; the key is never echoed.
+          head -c 60000 out.json
