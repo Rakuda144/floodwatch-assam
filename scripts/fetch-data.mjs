@@ -215,6 +215,26 @@ function detectAlertEvents(prevStations, nextStations, metaByCode) {
 }
 
 /**
+ * Supabase pauses free projects after about 7 days with little activity, which would stop push alerts.
+ * Once a day (in the 9:05 AM IST run, or the next one if that is late) do one small real read of the
+ * subscriptions table. Never throws: this must not be able to break the river data.
+ */
+async function keepSupabaseAwake() {
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) return;
+  const ist = new Date(Date.now() + 5.5 * 3600 * 1000);
+  if (ist.getUTCHours() !== 9 || ist.getUTCMinutes() >= 20) return;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?select=endpoint&limit=1`, {
+      headers: { apikey: SUPABASE_SERVICE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_KEY}` },
+      signal: AbortSignal.timeout(10000),
+    });
+    console.log(`Supabase keep-alive: HTTP ${r.status}`);
+  } catch (err) {
+    console.warn(`WARNING: Supabase keep-alive failed (${err.message || err}).`);
+  }
+}
+
+/**
  * Send Web Push notifications to subscribers watching any triggered station.
  * Automatically removes expired/unsubscribed endpoints (HTTP 404 / 410).
  */
@@ -323,7 +343,13 @@ async function main() {
 
   // Evaluate Warning/Danger threshold events & dispatch Web Push alerts
   const alertEvents = detectAlertEvents(prevLevels?.stations || [], liveData.stations, metaByCode);
-  await dispatchWebPushAlerts(alertEvents);
+  try {
+    await dispatchWebPushAlerts(alertEvents);
+  } catch (err) {
+    // Push alerts are best effort: a Supabase or push-service problem must never stop the river data updating.
+    console.warn(`WARNING: push alerts failed (${err.message || err}); continuing with the river data.`);
+  }
+  await keepSupabaseAwake();
 
   // -------------------------------------------------------------------------
   // STEP 2: Append brand-new readings to data/history.csv
