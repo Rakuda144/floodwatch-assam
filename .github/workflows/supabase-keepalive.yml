@@ -16,10 +16,21 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
-            echo "Secrets SUPABASE_URL / SUPABASE_SERVICE_KEY are not set"; exit 1
+            echo "Secrets SUPABASE_URL / SUPABASE_SERVICE_KEY are not set"
+            exit 1
           fi
-          curl --fail --silent --show-error \
+
+          code=$(curl -s -o /tmp/out.txt -w "%{http_code}" \
             "${SUPABASE_URL%/}/rest/v1/push_subscriptions?select=endpoint&limit=1" \
             -H "apikey: $SUPABASE_SERVICE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_SERVICE_KEY"
-          echo; echo "Supabase keep-alive OK"
+            -H "Authorization: Bearer $SUPABASE_SERVICE_KEY")
+
+          echo "HTTP $code"
+          cat /tmp/out.txt
+          echo
+
+          if [ "$code" != "200" ]; then
+            echo "Supabase keep-alive FAILED"
+            exit 1
+          fi
+          echo "Supabase keep-alive OK"
