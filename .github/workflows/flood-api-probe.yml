@@ -1,0 +1,29 @@
+name: Flood API probe (manual)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install requests
+
+      - name: Run probe
+        env:
+          FLOOD_API_KEY: ${{ secrets.FLOOD_API_KEY }}
+        run: python scripts/flood_api_probe.py
+
+      - name: Upload full output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe_output
+          path: probe_output.json
+          if-no-files-found: ignore
