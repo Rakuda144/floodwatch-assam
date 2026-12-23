@@ -1245,6 +1245,56 @@
 
     // Runtime state
     let ALL_GAUGES = [];
+    let GOOGLE_FLOOD = null;
+
+    const GOOGLE_SEV = {
+      NO_FLOODING: { label: 'No flooding', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      ABOVE_NORMAL: { label: 'Above normal', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+      SEVERE: { label: 'Severe', cls: 'bg-orange-50 text-orange-800 border-orange-200' },
+      EXTREME: { label: 'Extreme', cls: 'bg-red-50 text-red-700 border-red-200' }
+    };
+    const GOOGLE_TREND = { RISE: 'Rising', FALL: 'Falling', NO_CHANGE: 'Steady' };
+
+    function getGoogleFlood(g) {
+      if (!GOOGLE_FLOOD || !GOOGLE_FLOOD.gauges || !g || !g.code) return null;
+      const info = GOOGLE_FLOOD.gauges['CWC_' + String(g.code).toUpperCase()];
+      if (!info || !GOOGLE_SEV[info.severity]) return null;
+      const issued = Date.parse(info.status_issued || GOOGLE_FLOOD.updated || '');
+      if (!issued || Date.now() - issued > 24 * 3600 * 1000) return null;
+      return { ...info, issuedMs: issued };
+    }
+
+    function googleChipHTML(g) {
+      const gf = getGoogleFlood(g);
+      if (!gf) return '';
+      const sev = GOOGLE_SEV[gf.severity];
+      const trend = GOOGLE_TREND[gf.trend] ? ' &bull; ' + GOOGLE_TREND[gf.trend] : '';
+      return `<div class="mt-1.5 flex items-center gap-1.5 text-[10px]" title="Google Flood Hub model estimate. Not an official warning.">
+        <span class="text-slate-400 font-semibold">Google model:</span>
+        <span class="px-2 py-0.5 rounded-md border font-bold ${sev.cls}">${sev.label}${trend}</span>
+      </div>`;
+    }
+
+    function googleDetailHTML(g) {
+      const gf = getGoogleFlood(g);
+      if (!gf) return '';
+      const sev = GOOGLE_SEV[gf.severity];
+      const th = gf.thresholds || {};
+      const fmtT = v => typeof v === 'number' ? v.toFixed(2) + ' m' : '—';
+      const when = new Date(gf.issuedMs).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+      return `<div class="rounded-2xl border border-slate-200 p-4 bg-white space-y-2 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-bold text-slate-800">Google Flood Hub model</div>
+          <span class="px-2 py-0.5 rounded-md border font-bold text-[11px] ${sev.cls}">${sev.label}${GOOGLE_TREND[gf.trend] ? ' &bull; ' + GOOGLE_TREND[gf.trend] : ''}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-slate-600">
+          <div>Warning<div class="font-bold text-slate-900">${fmtT(th.warningLevel)}</div></div>
+          <div>Danger<div class="font-bold text-slate-900">${fmtT(th.dangerLevel)}</div></div>
+          <div>Extreme<div class="font-bold text-slate-900">${fmtT(th.extremeDangerLevel)}</div></div>
+        </div>
+        <div class="text-[10px] text-slate-400 leading-relaxed">Forecast: Google Flood Hub (CC BY 4.0). Model estimate updated ${when} IST. Not an official warning; follow ASDMA and district administration advisories.</div>
+      </div>`;
+    }
     let ALERTS_DATA = [];
     let HISTORY_BY_CODE = {};
     let dataSourceMode = 'loading'; // 'loading' | 'live-repo' | 'unavailable'
@@ -1545,11 +1595,14 @@
       const icon = document.getElementById('refresh-icon');
       if (icon) icon.classList.add('animate-spin');
 
-      const [data, st, csvText] = await Promise.all([
+      const [data, st, csvText, googleData] = await Promise.all([
         fetch('data/levels.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
         fetch('data/stations.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
-        fetch('data/history.csv', { cache: 'no-store' }).then(r => r.ok ? r.text() : null).catch(() => null)
+        fetch('data/history.csv', { cache: 'no-store' }).then(r => r.ok ? r.text() : null).catch(() => null),
+        fetch('data/google_flood.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
       ]);
+
+      GOOGLE_FLOOD = googleData && googleData.gauges ? googleData : null;
 
       if (csvText) {
         HISTORY_BY_CODE = parseHistoryCsv(csvText);
@@ -2316,6 +2369,7 @@
                 ${trendPill.text}
               </span>
             </div>
+            ${googleChipHTML(g)}
 
             <div class="mt-2 grid grid-cols-2 gap-1.5 text-[11px] bg-slate-50/90 rounded-xl p-2 border border-slate-200/60">
               <div>
@@ -3137,6 +3191,8 @@
           ${buildHistoryChartSVG(g)}
           ${buildHistoryTableHTML(g)}
         </div>
+
+        ${googleDetailHTML(g)}
 
         <div class="rounded-2xl border border-slate-200 p-4 bg-white space-y-2 text-xs">
           <div class="font-bold text-slate-800">Station Metadata (CWC Official)</div>
