@@ -161,6 +161,10 @@
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
             Dashboard
           </button>
+          <button data-tab="floodhub" onclick="switchTab('floodhub')" class="nav-btn px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>
+            Flood Hub
+          </button>
           <button data-tab="rivers" onclick="switchTab('rivers')" class="nav-btn px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 whitespace-nowrap">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
             Gauges
@@ -174,10 +178,6 @@
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
             Alerts
             <span id="nav-alert-count" class="ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-slate-600 text-white">—</span>
-          </button>
-          <button data-tab="floodhub" onclick="switchTab('floodhub')" class="nav-btn px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 whitespace-nowrap">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>
-            Flood Hub
           </button>
           <button data-tab="about" onclick="switchTab('about')" class="nav-btn px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 whitespace-nowrap">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -1014,6 +1014,10 @@
         <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
         <span class="truncate">Home</span>
       </button>
+      <button data-tab="floodhub" onclick="switchTab('floodhub')" class="mobile-nav-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 font-medium text-[9.5px] leading-tight">
+        <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>
+        <span class="truncate">Hub</span>
+      </button>
       <button data-tab="rivers" onclick="switchTab('rivers')" class="mobile-nav-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 font-medium text-[9.5px] leading-tight">
         <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
         <span class="truncate">Gauges</span>
@@ -1025,10 +1029,6 @@
       <button data-tab="alerts" onclick="switchTab('alerts')" class="mobile-nav-btn min-w-0 relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 font-medium text-[9.5px] leading-tight">
         <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
         <span class="truncate">Alerts</span>
-      </button>
-      <button data-tab="floodhub" onclick="switchTab('floodhub')" class="mobile-nav-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 font-medium text-[9.5px] leading-tight">
-        <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>
-        <span class="truncate">Hub</span>
       </button>
       <button data-tab="about" onclick="switchTab('about')" class="mobile-nav-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 font-medium text-[9.5px] leading-tight">
         <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -2535,14 +2535,18 @@
             </div>
             ${googleChipHTML(g)}
 
-            <div class="mt-2 grid grid-cols-2 gap-1.5 text-[11px] bg-slate-50/90 rounded-xl p-2 border border-slate-200/60">
+            <div class="mt-2 grid grid-cols-3 gap-1.5 text-[11px] bg-slate-50/90 rounded-xl p-2 border border-slate-200/60">
               <div>
                 <span class="text-slate-400">WL:</span>
-                <span class="font-semibold text-slate-700">${g.warning !== null ? g.warning.toFixed(2) + ' m' : '—'}</span>
+                <span class="font-semibold text-slate-700">${g.warning !== null ? g.warning.toFixed(2) : '—'}</span>
               </div>
               <div>
                 <span class="text-slate-400">DL:</span>
-                <span class="font-semibold text-red-600">${g.danger !== null ? g.danger.toFixed(2) + ' m' : '—'}</span>
+                <span class="font-semibold text-red-600">${g.danger !== null ? g.danger.toFixed(2) : '—'}</span>
+              </div>
+              <div title="Highest flood level on record${g.hflYear ? ' (' + g.hflYear + ')' : ''}">
+                <span class="text-slate-400">HFL:</span>
+                <span class="font-semibold text-slate-900">${g.hfl !== null ? g.hfl.toFixed(2) : '—'}</span>
               </div>
             </div>
 
@@ -3500,9 +3504,13 @@
     }
 
     function generateGaugeShareCanvas(g) {
+      const logPts = (g.trendInfo?.points || []).slice(-10).reverse();
+      const logRows = Math.max(1, logPts.length);
+      const logH = 74 + logRows * 31 + 14;
+      const extra = logH + 16;
       const canvas = document.createElement('canvas');
       canvas.width = 900;
-      canvas.height = 1140;
+      canvas.height = 1140 + extra;
       const ctx = canvas.getContext('2d');
       const st = getGaugeStatus(g);
       const trendPill = getTrendPillMeta(g.trendInfo);
@@ -3513,7 +3521,7 @@
         : 'Base reference station';
 
       ctx.fillStyle = '#f1f5f9';
-      ctx.fillRect(0, 0, 900, 1140);
+      ctx.fillRect(0, 0, 900, 1140 + extra);
 
       // Header Banner
       ctx.fillStyle = '#071426';
@@ -3685,6 +3693,53 @@
         ctx.fillText(`Latest reading: ${g.current.toFixed(2)} m at ${g.updated} (trend builds as readings log)`, 68, 740);
       }
 
+      // Card 2b: Recent readings log (plain text, newest first)
+      drawRoundedRect(ctx, 36, 842, 828, logH, 24);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 20px Inter, system-ui, sans-serif';
+      ctx.fillText(`Recent readings (last ${logPts.length || 1})`, 68, 880);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 15px Inter, system-ui, sans-serif';
+      ctx.fillText('TIME (IST)', 68, 910);
+      ctx.textAlign = 'right';
+      ctx.fillText('LEVEL', 560, 910);
+      ctx.fillText('CHANGE', 832, 910);
+      ctx.textAlign = 'left';
+      if (logPts.length) {
+        logPts.forEach((pt, i) => {
+          const y = 942 + i * 31;
+          const prev = logPts[i + 1];
+          const d = prev ? Math.round((pt.level - prev.level) * 100) : null;
+          if (i % 2 === 0) {
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(52, y - 22, 796, 29);
+          }
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 18px Inter, system-ui, sans-serif';
+          ctx.fillText(formatCwcReadingTime(pt.time).replace(' IST', ''), 68, y);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 18px Inter, system-ui, sans-serif';
+          ctx.fillText(`${pt.level.toFixed(2)} m`, 560, y);
+          ctx.fillStyle = d === null ? '#94a3b8' : d > 0 ? '#dc2626' : d < 0 ? '#047857' : '#64748b';
+          ctx.font = '700 18px Inter, system-ui, sans-serif';
+          ctx.fillText(d === null ? '—' : d > 0 ? `+${d} cm` : d < 0 ? `${d} cm` : '0 cm', 832, y);
+          ctx.textAlign = 'left';
+        });
+      } else {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '500 18px Inter, system-ui, sans-serif';
+        ctx.fillText(`${g.current.toFixed(2)} m at ${g.updated} (more readings will appear as they are logged)`, 68, 942);
+      }
+
+      ctx.save();
+      ctx.translate(0, extra);
+
       // Card 3: Station Metadata (CWC Official)
       drawRoundedRect(ctx, 36, 842, 828, 162, 24);
       ctx.fillStyle = '#ffffff';
@@ -3720,6 +3775,8 @@
       ctx.fillStyle = '#94a3b8';
       ctx.font = '500 16px Inter, system-ui, sans-serif';
       ctx.fillText('assamfloodmonitor.vercel.app  •  Made with ❤️ by Bijay', 68, 1092);
+
+      ctx.restore();
 
       canvas.toBlob(blob => { currentShareBlob = blob; }, 'image/png');
       return canvas.toDataURL('image/png');
