@@ -118,7 +118,7 @@
     // Show the tab from the link straight away, so the dashboard never flashes first
     (function () {
       var t = location.hash.slice(1);
-      if (!t || t === 'dashboard' || ['rivers', 'weather', 'alerts', 'about', 'sos'].indexOf(t) < 0) return;
+      if (!t || t === 'dashboard' || ['rivers', 'weather', 'alerts', 'floodhub', 'about', 'sos'].indexOf(t) < 0) return;
       var st = document.createElement('style');
       st.id = 'initial-tab-style';
       st.textContent = '[id^="view-"]{display:none!important}#view-' + t + '{display:block!important}';
@@ -174,6 +174,10 @@
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
             Alerts
             <span id="nav-alert-count" class="ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-slate-600 text-white">—</span>
+          </button>
+          <button data-tab="floodhub" onclick="switchTab('floodhub')" class="nav-btn px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>
+            Flood Hub
           </button>
           <button data-tab="about" onclick="switchTab('about')" class="nav-btn px-2.5 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 whitespace-nowrap">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -726,6 +730,57 @@
     </div>
 
     <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW: GOOGLE FLOOD HUB (MODEL DATA)                                 -->
+    <!-- ------------------------------------------------------------------- -->
+    <div id="view-floodhub" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">Google Flood Hub</h1>
+          <p class="text-xs text-slate-500 mt-0.5">Model estimates from Google's Flood Forecasting service, shown next to the live CWC gauge readings.</p>
+        </div>
+        <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] text-amber-900 leading-relaxed">
+          <strong>Not an official warning.</strong> These are computer model estimates and can be wrong or late. Do not rely on them alone for safety decisions. Follow ASDMA, your district administration and the CWC.
+        </div>
+        <div id="fh-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Our verified stations</h2>
+          <p class="text-[11px] text-slate-500">CWC gauges that Google also models with water levels in metres.</p>
+        </div>
+        <div id="fh-stations" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">6-day river flow outlook</h2>
+          <p class="text-[11px] text-slate-500">Highest forecast flow among Google's modeled river segments within 20 km of each CWC station, as a share of each segment's warning flow. A rough hint only: these segments are unverified and are not the CWC gauges.</p>
+        </div>
+        <div id="fh-outlook" class="space-y-2.5"></div>
+        <div class="flex flex-wrap items-center gap-3 text-[10px] text-slate-500">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Low (under 60%)</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>Watch (60 to 99%)</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-red-500"></span>High (100% or more)</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Above normal across Assam</h2>
+          <p class="text-[11px] text-slate-500">Any modeled gauge in Assam that Google currently rates above normal or worse.</p>
+        </div>
+        <div id="fh-above"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-2">
+        <h2 class="text-sm font-bold text-slate-900">What this tab covers</h2>
+        <div id="fh-features" class="space-y-1.5 text-xs"></div>
+        <p class="text-[10px] text-slate-400 leading-relaxed pt-1">Data: Google Flood Hub, Flood Forecasting API pilot, licensed CC BY 4.0. Google's models and this site are independent of the CWC and ASDMA.</p>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------------------- -->
     <!-- VIEW: ABOUT ME & DATA SOURCES                                       -->
     <!-- ------------------------------------------------------------------- -->
     <div id="view-about" class="hidden space-y-5">
@@ -954,7 +1009,7 @@
 
   <!-- MOBILE BOTTOM NAVIGATION -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg w-full" aria-label="Mobile Navigation">
-    <div class="grid grid-cols-6 gap-1 px-2 py-1.5 max-w-full">
+    <div class="grid grid-cols-7 gap-1 px-2 py-1.5 max-w-full">
       <button data-tab="dashboard" onclick="switchTab('dashboard')" class="mobile-nav-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-blue-600 bg-blue-50 font-semibold text-[9.5px] leading-tight">
         <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
         <span class="truncate">Home</span>
@@ -970,6 +1025,10 @@
       <button data-tab="alerts" onclick="switchTab('alerts')" class="mobile-nav-btn min-w-0 relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 font-medium text-[9.5px] leading-tight">
         <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
         <span class="truncate">Alerts</span>
+      </button>
+      <button data-tab="floodhub" onclick="switchTab('floodhub')" class="mobile-nav-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 font-medium text-[9.5px] leading-tight">
+        <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>
+        <span class="truncate">Hub</span>
       </button>
       <button data-tab="about" onclick="switchTab('about')" class="mobile-nav-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 font-medium text-[9.5px] leading-tight">
         <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -1262,6 +1321,110 @@
       const issued = Date.parse(info.status_issued || GOOGLE_FLOOD.updated || '');
       if (!issued || Date.now() - issued > 24 * 3600 * 1000) return null;
       return { ...info, issuedMs: issued };
+    }
+
+    function fhTime(iso) {
+      const t = Date.parse(iso || '');
+      if (!t) return '—';
+      return new Date(t).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' IST';
+    }
+
+    function fhDayLabel(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00Z');
+      return d.toLocaleDateString('en-IN', { timeZone: 'UTC', weekday: 'short', day: 'numeric' });
+    }
+
+    function renderFloodHub() {
+      const sum = document.getElementById('fh-summary');
+      if (!sum) return;
+      const stEl = document.getElementById('fh-stations');
+      const olEl = document.getElementById('fh-outlook');
+      const abEl = document.getElementById('fh-above');
+      const ftEl = document.getElementById('fh-features');
+      const empty = msg => `<p class="text-xs text-slate-500">${msg}</p>`;
+
+      const fresh = GOOGLE_FLOOD && (Date.now() - Date.parse(GOOGLE_FLOOD.updated || '') < 24 * 3600 * 1000);
+      if (!GOOGLE_FLOOD || !fresh) {
+        sum.innerHTML = '';
+        const msg = empty(GOOGLE_FLOOD ? 'Google data is more than 24 hours old, so it is hidden until the next update.' : 'Google Flood Hub data is not available yet. It refreshes every 3 hours.');
+        stEl.innerHTML = msg; olEl.innerHTML = msg; abEl.innerHTML = msg;
+      } else {
+        const a = GOOGLE_FLOOD.assam;
+        const tile = (label, val, cls) => `<div class="rounded-xl bg-slate-50 border border-slate-200/70 p-3"><div class="text-[10px] font-bold uppercase text-slate-400">${label}</div><div class="text-xl font-extrabold mt-0.5 ${cls || 'text-slate-900'}">${val}</div></div>`;
+        if (a) {
+          const c = a.severityCounts || {};
+          const worse = (c.ABOVE_NORMAL || 0) + (c.SEVERE || 0) + (c.EXTREME || 0);
+          sum.innerHTML =
+            tile('Modeled gauges in Assam', (a.gaugesWithModel || 0).toLocaleString('en-IN')) +
+            tile('No flooding', (c.NO_FLOODING || 0).toLocaleString('en-IN'), 'text-emerald-700') +
+            tile('Above normal or worse', worse, worse ? 'text-red-600' : 'text-slate-900') +
+            tile('Updated', `<span class="text-sm">${fhTime(GOOGLE_FLOOD.updated)}</span>`);
+        } else {
+          sum.innerHTML = tile('Updated', `<span class="text-sm">${fhTime(GOOGLE_FLOOD.updated)}</span>`);
+        }
+
+        const gs = Object.entries(GOOGLE_FLOOD.gauges || {});
+        stEl.innerHTML = gs.length ? gs.map(([id, g]) => {
+          const sev = GOOGLE_SEV[g.severity] || { label: 'No data', cls: 'bg-slate-50 text-slate-600 border-slate-200' };
+          const th = g.thresholds || {};
+          const f = v => typeof v === 'number' ? v.toFixed(2) : '—';
+          const pts = g.forecast && g.forecast.series;
+          const last = pts && pts.length ? pts[pts.length - 1] : null;
+          return `<div class="rounded-xl border border-slate-200 p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div><div class="text-sm font-bold text-slate-900">${g.station}</div><div class="text-[11px] text-slate-500">${g.river} river &bull; CWC gauge</div></div>
+              <span class="px-2 py-0.5 rounded-md border font-bold text-[11px] ${sev.cls}">${sev.label}${GOOGLE_TREND[g.trend] ? ' &bull; ' + GOOGLE_TREND[g.trend] : ''}</span>
+            </div>
+            ${last ? `<div class="text-xs text-slate-600">Model value <strong class="text-slate-900">${last.v.toFixed(2)} m</strong> <span class="text-slate-400">at ${fhTime(last.t)}</span></div>` : ''}
+            <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] text-slate-600">
+              <div class="rounded-lg bg-slate-50 p-1.5">Warning<div class="font-bold text-slate-900">${f(th.warningLevel)} m</div></div>
+              <div class="rounded-lg bg-slate-50 p-1.5">Danger<div class="font-bold text-slate-900">${f(th.dangerLevel)} m</div></div>
+              <div class="rounded-lg bg-slate-50 p-1.5">Extreme<div class="font-bold text-slate-900">${f(th.extremeDangerLevel)} m</div></div>
+            </div>
+          </div>`;
+        }).join('') : empty('No verified stations in the latest update.');
+
+        const o = GOOGLE_FLOOD.outlook;
+        olEl.innerHTML = o && o.stations && o.stations.some(x => x.days && x.days.length) ? o.stations.map(x => {
+          if (!x.days || !x.days.length) return `<div class="rounded-xl border border-slate-200 p-3 text-xs text-slate-500"><strong class="text-slate-800">${x.station}</strong>: no modeled river segments nearby.</div>`;
+          const lvl = { LOW: ['Low', 'bg-emerald-50 text-emerald-700 border-emerald-200'], WATCH: ['Watch', 'bg-amber-50 text-amber-800 border-amber-200'], HIGH: ['High', 'bg-red-50 text-red-700 border-red-200'] }[x.level];
+          const scale = Math.max(100, ...x.days.map(d => d.maxPct));
+          const bars = x.days.map(d => {
+            const col = d.maxPct >= 100 ? 'bg-red-500' : d.maxPct >= 60 ? 'bg-amber-500' : 'bg-emerald-500';
+            const h = Math.max(4, Math.round(d.maxPct / scale * 100));
+            return `<div class="flex-1 min-w-0 text-center" title="${fhDayLabel(d.date)}: ${Math.round(d.maxPct)}% of warning flow"><div class="h-12 flex items-end"><div class="w-full rounded-t ${col}" style="height:${h}%"></div></div><div class="text-[9px] text-slate-400 mt-0.5 truncate">${fhDayLabel(d.date)}</div></div>`;
+          }).join('');
+          return `<div class="rounded-xl border border-slate-200 p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div><div class="text-sm font-bold text-slate-900">${x.station}</div><div class="text-[11px] text-slate-500">${x.river} river &bull; ${x.segments} modeled segment${x.segments === 1 ? '' : 's'} within ${o.radiusKm} km</div></div>
+              <span class="px-2 py-0.5 rounded-md border font-bold text-[11px] ${lvl[1]}">${lvl[0]}</span>
+            </div>
+            <div class="flex gap-1.5">${bars}</div>
+            <div class="text-[11px] text-slate-600">Peak about <strong class="text-slate-900">${Math.round(x.peakPct)}%</strong> of warning flow on ${fhDayLabel(x.peakDate)}.</div>
+          </div>`;
+        }).join('') : empty('Outlook is not available in the latest update.');
+
+        if (a && Array.isArray(a.aboveNormal)) {
+          abEl.innerHTML = a.aboveNormal.length ? `<div class="space-y-1.5">` + a.aboveNormal.slice(0, 30).map(x => {
+            const sev = GOOGLE_SEV[x.severity] || GOOGLE_SEV.ABOVE_NORMAL;
+            const name = x.site || x.river || 'Modeled river segment';
+            const where = (x.lat != null && x.lon != null) ? ` &bull; ${x.lat.toFixed(2)}, ${x.lon.toFixed(2)}` : '';
+            return `<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs"><span class="min-w-0 truncate text-slate-800 font-semibold">${name}<span class="font-normal text-slate-400">${where}${x.qualityVerified ? '' : ' &bull; unverified model'}</span></span><span class="px-2 py-0.5 rounded-md border font-bold text-[11px] shrink-0 ${sev.cls}">${sev.label}</span></div>`;
+          }).join('') + `</div>` : `<div class="rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs px-3 py-2">None right now. Google rates every modeled gauge in Assam as No flooding.</div>`;
+        } else {
+          abEl.innerHTML = empty('Assam-wide status is not available in the latest update.');
+        }
+      }
+
+      const feat = (ok, title, text) => `<div class="flex gap-2"><span class="mt-0.5 shrink-0 w-2 h-2 rounded-full ${ok ? 'bg-emerald-500' : 'bg-slate-300'}"></span><div><span class="font-bold text-slate-800">${title}</span> <span class="text-[10px] font-bold ${ok ? 'text-emerald-700' : 'text-slate-400'}">${ok ? 'LIVE' : 'NOT YET'}</span><div class="text-slate-500">${text}</div></div></div>`;
+      ftEl.innerHTML =
+        feat(true, 'Gauge severity and trend', 'For CWC gauges that Google also models. Shown on those gauge cards.') +
+        feat(true, 'Warning, danger and extreme levels', 'Google\'s own thresholds for each modeled gauge.') +
+        feat(true, 'Assam-wide status count', 'How many of the modeled gauges are above normal.') +
+        feat(true, '6-day flow outlook', 'Daily forecast flow from modeled river segments near our stations.') +
+        feat(false, 'Flash flood alerts', 'Available from Google but not switched on here yet.') +
+        feat(false, 'Significant flood events', 'Affected population and area. Planned for the monsoon.') +
+        feat(false, 'Flood extent maps', 'Map of flooded areas. Only appears when a gauge is flooding.');
     }
 
     function googleChipHTML(g) {
@@ -1603,6 +1766,7 @@
       ]);
 
       GOOGLE_FLOOD = googleData && googleData.gauges ? googleData : null;
+      renderFloodHub();
 
       if (csvText) {
         HISTORY_BY_CODE = parseHistoryCsv(csvText);
@@ -3816,7 +3980,7 @@
     }
 
     function switchTab(tabName, fromHash = false) {
-      ['dashboard', 'rivers', 'weather', 'alerts', 'about', 'sos'].forEach(v => {
+      ['dashboard', 'rivers', 'weather', 'alerts', 'floodhub', 'about', 'sos'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.toggle('hidden', v !== tabName);
       });
@@ -3850,6 +4014,7 @@
       });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tabName === 'floodhub') renderFloodHub();
       if (tabName === 'dashboard' && assamMap && !isLiteMode) setTimeout(() => assamMap.invalidateSize(), 150);
       if (tabName === 'weather' && !weatherLoadedOnce) {
         const select = document.getElementById('weather-city-select');
@@ -3867,7 +4032,7 @@
     }
 
     // Tabs that can be opened directly from a link such as /#sos
-    const TAB_NAMES = ['dashboard', 'rivers', 'weather', 'alerts', 'about', 'sos'];
+    const TAB_NAMES = ['dashboard', 'rivers', 'weather', 'alerts', 'floodhub', 'about', 'sos'];
     function tabFromHash() {
       const name = location.hash.slice(1);
       return TAB_NAMES.includes(name) ? name : null;
