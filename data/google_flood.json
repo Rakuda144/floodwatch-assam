@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T20:47:21Z",
+ "updated": "2026-12-24T01:35:28Z",
  "attribution": "Forecast: Google Flood Hub (CC BY 4.0). Not an official warning.",
  "gauges": {
   "CWC_018-UBDDIB": {
@@ -12,10 +12,10 @@
     "extremeDangerLevel": 94.33999633789062
    },
    "severity": "NO_FLOODING",
-   "trend": "NO_CHANGE",
-   "status_issued": "2026-12-23T20:35:16.931724Z",
+   "trend": null,
+   "status_issued": "2026-12-24T01:11:18.247749Z",
    "forecast": {
-    "issued": "2026-12-23T20:35:16.931724Z",
+    "issued": "2026-12-24T01:11:18.247749Z",
     "series": [
      {
       "t": "2026-12-23T12:00:00Z",
@@ -83,9 +83,9 @@
    },
    "severity": "NO_FLOODING",
    "trend": "NO_CHANGE",
-   "status_issued": "2026-12-23T20:35:16.932078Z",
+   "status_issued": "2026-12-24T01:11:54.500032Z",
    "forecast": {
-    "issued": "2026-12-23T20:35:16.932078Z",
+    "issued": "2026-12-24T01:11:54.500032Z",
     "series": [
      {
       "t": "2026-12-23T12:00:00Z",
@@ -197,10 +197,6 @@
     "segments": 10,
     "days": [
      {
-      "date": "2026-12-23",
-      "maxPct": 8.7
-     },
-     {
       "date": "2026-12-24",
       "maxPct": 8.6
      },
@@ -219,10 +215,14 @@
      {
       "date": "2026-12-28",
       "maxPct": 8.4
+     },
+     {
+      "date": "2026-12-29",
+      "maxPct": 7.9
      }
     ],
     "peakPct": 8.7,
-    "peakDate": "2026-12-23",
+    "peakDate": "2026-12-26",
     "level": "LOW"
    },
    {
@@ -230,10 +230,6 @@
     "river": "Dikhow",
     "segments": 5,
     "days": [
-     {
-      "date": "2026-12-23",
-      "maxPct": 7.6
-     },
      {
       "date": "2026-12-24",
       "maxPct": 6.4
@@ -253,10 +249,14 @@
      {
       "date": "2026-12-28",
       "maxPct": 5.0
+     },
+     {
+      "date": "2026-12-29",
+      "maxPct": 4.8
      }
     ],
-    "peakPct": 7.6,
-    "peakDate": "2026-12-23",
+    "peakPct": 6.4,
+    "peakDate": "2026-12-24",
     "level": "LOW"
    },
    {
@@ -264,10 +264,6 @@
     "river": "Desang",
     "segments": 10,
     "days": [
-     {
-      "date": "2026-12-23",
-      "maxPct": 8.8
-     },
      {
       "date": "2026-12-24",
       "maxPct": 8.8
@@ -287,6 +283,10 @@
      {
       "date": "2026-12-28",
       "maxPct": 8.7
+     },
+     {
+      "date": "2026-12-29",
+      "maxPct": 8.2
      }
     ],
     "peakPct": 8.9,
@@ -298,10 +298,6 @@
     "river": "Desang",
     "segments": 8,
     "days": [
-     {
-      "date": "2026-12-23",
-      "maxPct": 10.0
-     },
      {
       "date": "2026-12-24",
       "maxPct": 9.9
@@ -321,6 +317,10 @@
      {
       "date": "2026-12-28",
       "maxPct": 10.1
+     },
+     {
+      "date": "2026-12-29",
+      "maxPct": 9.6
      }
     ],
     "peakPct": 10.2,
