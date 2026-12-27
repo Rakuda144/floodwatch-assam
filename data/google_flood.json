@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:40:32Z",
+ "updated": "2026-12-27T19:54:06Z",
  "attribution": "Forecast: Google Flood Hub (CC BY 4.0). Not an official warning.",
  "gauges": {
   "CWC_018-UBDDIB": {
@@ -12,10 +12,10 @@
     "extremeDangerLevel": 94.33999633789062
    },
    "severity": "NO_FLOODING",
-   "trend": "NO_CHANGE",
-   "status_issued": "2026-12-27T13:14:08.053766Z",
+   "trend": null,
+   "status_issued": "2026-12-27T19:16:53.673028Z",
    "forecast": {
-    "issued": "2026-12-27T13:14:08.053766Z",
+    "issued": "2026-12-27T19:47:19.101929Z",
     "series": [
      {
       "t": "2026-12-27T02:00:00Z",
@@ -83,9 +83,9 @@
    },
    "severity": "NO_FLOODING",
    "trend": "NO_CHANGE",
-   "status_issued": "2026-12-27T13:14:03.697668Z",
+   "status_issued": "2026-12-27T19:16:53.673092Z",
    "forecast": {
-    "issued": "2026-12-27T13:14:03.697668Z",
+    "issued": "2026-12-27T19:47:19.108044Z",
     "series": [
      {
       "t": "2026-12-27T02:00:00Z",
@@ -198,15 +198,15 @@
     "days": [
      {
       "date": "2026-12-27",
-      "maxPct": 7.8
+      "maxPct": 7.9
      },
      {
       "date": "2026-12-28",
-      "maxPct": 8.0
+      "maxPct": 7.9
      },
      {
       "date": "2026-12-29",
-      "maxPct": 8.0
+      "maxPct": 7.9
      },
      {
       "date": "2026-12-30",
@@ -214,11 +214,11 @@
      },
      {
       "date": "2026-12-31",
-      "maxPct": 7.7
+      "maxPct": 7.6
      },
      {
       "date": "2027-01-01",
-      "maxPct": 7.8
+      "maxPct": 7.7
      }
     ],
     "peakPct": 8.1,
@@ -232,7 +232,7 @@
     "days": [
      {
       "date": "2026-12-27",
-      "maxPct": 6.0
+      "maxPct": 7.0
      },
      {
       "date": "2026-12-28",
@@ -244,19 +244,19 @@
      },
      {
       "date": "2026-12-30",
-      "maxPct": 6.2
+      "maxPct": 6.3
      },
      {
       "date": "2026-12-31",
-      "maxPct": 5.6
+      "maxPct": 5.5
      },
      {
       "date": "2027-01-01",
       "maxPct": 4.9
      }
     ],
-    "peakPct": 6.2,
-    "peakDate": "2026-12-29",
+    "peakPct": 7.0,
+    "peakDate": "2026-12-27",
     "level": "LOW"
    },
    {
@@ -270,11 +270,11 @@
      },
      {
       "date": "2026-12-28",
-      "maxPct": 8.1
+      "maxPct": 7.9
      },
      {
       "date": "2026-12-29",
-      "maxPct": 8.1
+      "maxPct": 8.0
      },
      {
       "date": "2026-12-30",
@@ -290,7 +290,7 @@
      }
     ],
     "peakPct": 8.1,
-    "peakDate": "2026-12-28",
+    "peakDate": "2026-12-30",
     "level": "LOW"
    },
    {
@@ -304,11 +304,11 @@
      },
      {
       "date": "2026-12-28",
-      "maxPct": 9.0
+      "maxPct": 8.8
      },
      {
       "date": "2026-12-29",
-      "maxPct": 9.1
+      "maxPct": 8.9
      },
      {
       "date": "2026-12-30",
@@ -320,7 +320,7 @@
      },
      {
       "date": "2027-01-01",
-      "maxPct": 9.2
+      "maxPct": 9.1
      }
     ],
     "peakPct": 9.2,
